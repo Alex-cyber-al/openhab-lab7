@@ -1,0 +1,30 @@
+rule "Temperature and Anomaly Processing"
+when
+    Item Temp_Room1 changed or
+    Item Temp_Room2 changed or
+    Item Temp_Room3 changed
+then
+    if (Temp_Room1.state instanceof Number && Temp_Room2.state instanceof Number && Temp_Room3.state instanceof Number) {
+        val t1 = (Temp_Room1.state as Number).doubleValue
+        val t2 = (Temp_Room2.state as Number).doubleValue
+        val t3 = (Temp_Room3.state as Number).doubleValue
+
+        Temp_Avg.postUpdate((t1 + t2 + t3) / 3.0)
+        val minVal = Math::min(t1, Math::min(t2, t3))
+        val maxVal = Math::max(t1, Math::max(t2, t3))
+        Temp_Min.postUpdate(minVal)
+        Temp_Max.postUpdate(maxVal)
+
+        val hourAvg = Temp_Room1.averageSince(now.minusHours(1), "rrd4j")
+        if (hourAvg !== null) {
+            Temp_Hour_Avg.postUpdate(hourAvg)
+        }
+
+        if ((maxVal - minVal) > 5.0) {
+            Anomaly_Alert.postUpdate(ON)
+            logWarn("IoT_Lab7", "Anomaly! Temp diff > 5C: " + (maxVal - minVal))
+        } else {
+            Anomaly_Alert.postUpdate(OFF)
+        }
+    }
+end

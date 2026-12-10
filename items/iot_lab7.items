@@ -1,0 +1,16 @@
+Group gSensors "All Sensors"
+
+Number Temp_Room1 "Temp Living Room [%.1f  C]" <temperature> (gSensors)
+Number Hum_Room1  "Humidity Living Room [%.0f %%]" <humidity> (gSensors)
+
+Number Temp_Room2 "Temp Bedroom [%.1f  C]" <temperature> (gSensors)
+Number Hum_Room2  "Humidity Bedroom [%.0f %%]" <humidity> (gSensors)
+
+Number Temp_Room3 "Temp Kitchen [%.1f  C]" <temperature> (gSensors)
+Number Hum_Room3  "Humidity Kitchen [%.0f %%]" <humidity> (gSensors)
+
+Number Temp_Avg      "Average Temp (3 rooms) [%.1f  C]" <temperature>
+Number Temp_Min      "Min Temp [%.1f  C]" <temperature>
+Number Temp_Max      "Max Temp [%.1f  C]" <temperature>
+Number Temp_Hour_Avg "Hourly Avg Temp (Living Room) [%.1f  C]" <temperature>
+Switch Anomaly_Alert "Anomaly Alert (> 5 C diff)" <alarm>

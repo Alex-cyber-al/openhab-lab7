@@ -1,0 +1,23 @@
+sitemap iot_lab7 label="Climate Monitoring (Lab 7)" {
+    Frame label="Virtual Sensors Control" {
+        Setpoint item=Temp_Room1 label="Temp Living Room [%.1f  C]" minValue=10 maxValue=40 step=1
+        Setpoint item=Hum_Room1 label="Humidity Living Room [%.0f %%]" minValue=20 maxValue=90 step=5
+        Setpoint item=Temp_Room2 label="Temp Bedroom [%.1f  C]" minValue=10 maxValue=40 step=1
+        Setpoint item=Hum_Room2 label="Humidity Bedroom [%.0f %%]" minValue=20 maxValue=90 step=5
+        Setpoint item=Temp_Room3 label="Temp Kitchen [%.1f  C]" minValue=10 maxValue=40 step=1
+        Setpoint item=Hum_Room3 label="Humidity Kitchen [%.0f %%]" minValue=20 maxValue=90 step=5
+    }
+    Frame label="Analytics and Status" {
+        Text item=Temp_Avg
+        Text item=Temp_Min
+        Text item=Temp_Max
+        Text item=Temp_Hour_Avg
+        Text item=Anomaly_Alert label="Anomaly Status [%s]" valuecolor=[ON="red", OFF="green"]
+    }
+    Frame label="Temperature Chart (1 Hour)" {
+        Chart item=Temp_Room1 period=h refresh=60000
+    }
+    Frame label="Temperature Chart (1 Day)" {
+        Chart item=Temp_Room1 period=D refresh=300000
+    }
+}
