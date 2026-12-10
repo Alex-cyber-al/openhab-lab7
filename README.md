@@ -51,4 +51,8 @@ gSensors\* : strategy = everyChange, everyMinute, restoreOnStartup
 docker cp openhab:/openhab/conf C:\\Users\\halfl\\openhab\_lab7\_backup
 
 • Опис власної роботи: Самостійно розгорнув та налаштував контейнер openHAB у Docker, встановив модуль RRD4j Persistence, спроєктував структуру датчиків для трьох кімнат, написав та відлагодив конфігураційні файли (iot\_lab7.items, iot\_lab7.rules, iot\_lab7.sitemap, rrd4j.persist), протестував роботу правил і тривоги на різних значеннях температури, наповнив графіки даними.
+Відео демонстрація:
+
+https://drive.google.com/file/d/1IGBF5lCyoAbZ2VF6E0kjVUghsa6c4fla/view?usp=drive_link
+
 
